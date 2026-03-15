@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JP Made</title>
+  <meta name="description" content="JP Made - حلول صناعية وتصنيع احترافي للشركات." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --soft: #1f2937;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --line: #334155;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --white: #ffffff;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1220 0%, #111827 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .cta:hover { background: var(--accent-dark); }
+
+    .hero {
+      padding: 88px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    h1, h2, h3 { line-height: 1.25; margin-top: 0; }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .ghost {
+      display: inline-block;
+      padding: 12px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+    }
+
+    .ghost:hover { background: rgba(255,255,255,0.04); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat, .card, .contact-box {
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.25);
+    }
+
+    .stat {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero-card {
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(30,41,59,0.9) 0%, rgba(15,23,42,0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 24px;
+    }
+
+    .hero-card h3 { margin-bottom: 12px; }
+    .hero-card p { color: var(--muted); }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h3 { margin-bottom: 10px; }
+    .card p { color: var(--muted); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .step .num {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #111827;
+      border-radius: 50%;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-box {
+      padding: 24px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .cards,
+      .steps,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav { flex-direction: column; align-items: flex-start; }
+      .hero-grid,
+      .cards,
+      .steps,
+      .contact-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 56px; }
+      .nav-links { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">JP <span>Made</span></div>
+      <nav class="nav-links">
+        <a href="#about">من نحن</a>
+        <a href="#services">الخدمات</a>
+        <a href="#process">آلية العمل</a>
+        <a href="#contact">اتصل بنا</a>
+      </nav>
+      <a class="cta" href="#contact">ابدأ الآن</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">حلول صناعية وتصنيع احترافي</div>
+          <h1>نساعد الشركات على تحويل الأفكار إلى منتجات صناعية قابلة للتنفيذ.</h1>
+          <p class="lead">
+            موقع تعريفي احترافي لشركتك الصناعية يعرض خدمات التصنيع، التطوير، التوريد، وبناء الشراكات مع الشركات المحلية والعالمية.
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="#contact">اطلب عرضاً أولياً</a>
+            <a class="ghost" href="#services">استكشف الخدمات</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>+10</strong>
+              مجالات صناعية قابلة للتوسّع
+            </div>
+            <div class="stat">
+              <strong>B2B</strong>
+              نموذج عمل موجه للشركات
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              جاهزية للتواصل
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>لماذا هذا الموقع مناسب كبداية؟</h3>
+          <p>
+            لأنه بسيط، سريع، قابل للنشر مجاناً على GitHub Pages، ويمكن ربطه مباشرة بنطاقك الخاص لاحقاً دون تعقيد.
+          </p>
+          <p>
+            كما يمكنك لاحقاً إضافة صفحات جديدة مثل: المشاريع، الشركاء، طلبات التسعير، الأخبار، أو صفحة خاصة بالمستثمرين.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>من نحن</h2>
+          <p>
+            JP Made شركة تركّز على بناء الحلول الصناعية والتصنيعية للشركات، مع اهتمام بالجودة، الاعتمادية، وسرعة التنفيذ.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>رؤية واضحة</h3>
+            <p>بناء حضور رقمي صناعي احترافي يعكس قوة الشركة ومصداقيتها.</p>
+          </article>
+          <article class="card">
+            <h3>خدمات موجهة للشركات</h3>
+            <p>تصنيع تعاقدي، تطوير منتجات، توريد، وشراكات تشغيلية طويلة الأمد.</p>
+          </article>
+          <article class="card">
+            <h3>قابلية للتوسّع</h3>
+            <p>يمكن تطوير الموقع لاحقاً إلى منصة عروض أسعار أو بوابة شركاء.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>الخدمات</h2>
+          <p>عدل النصوص التالية بحسب نشاط شركتك الفعلي.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>التصنيع التعاقدي</h3>
+            <p>إنتاج المنتجات للشركات وفق المواصفات والجودة المطلوبة.</p>
+          </article>
+          <article class="card">
+            <h3>تطوير المنتجات</h3>
+            <p>المساعدة في تحويل الفكرة إلى نموذج أولي ثم إلى منتج قابل للتصنيع.</p>
+          </article>
+          <article class="card">
+            <h3>إدارة التوريد</h3>
+            <p>تنسيق المواد الأولية، الموردين، وجودة سلسلة الإمداد.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>آلية العمل</h2>
+          <p>شرح مبسط يوضح للعميل كيف تبدأون العمل معه.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>استلام الطلب</h3>
+            <p>فهم الاحتياج والمتطلبات الفنية والتجارية.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>الدراسة الأولية</h3>
+            <p>تحليل الإمكانية، الجدول الزمني، وتقدير التكلفة.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>التنفيذ</h3>
+            <p>البدء في التطوير أو التصنيع وفق الخطة المعتمدة.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>التسليم والمتابعة</h3>
+            <p>تسليم النتائج مع دعم تشغيلي وتطوير مستقبلي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>اتصل بنا</h2>
+          <p>ضع هنا بياناتك الحقيقية بعد رفع الموقع على GitHub وربطه بالنطاق.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>معلومات التواصل</h3>
+            <div class="contact-list">
+              <div>البريد الإلكتروني: info@jpmade.org</div>
+              <div>الموقع: jpmade.org</div>
+              <div>ساعات العمل: الأحد - الخميس</div>
+            </div>
+          </div>
+          <div class="contact-box">
+            <h3>رسالة تعريفية</h3>
+            <p>
+              نحن جاهزون لمناقشة فرص التعاون الصناعي، التصنيع التعاقدي، وتطوير المنتجات للشركات الباحثة عن شريك موثوق.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 JP Made - جميع الحقوق محفوظة
+    </div>
+  </footer>
+</body>
+        </html>
+
